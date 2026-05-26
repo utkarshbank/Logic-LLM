@@ -2,7 +2,7 @@ import json
 import os
 from tqdm import tqdm
 from symbolic_solvers.fol_solver.prover9_solver import FOL_Prover9_Program
-from symbolic_solvers.pyke_solver.pyke_solver import Pyke_Program
+# from symbolic_solvers.pyke_solver.pyke_solver import Pyke_Program
 from symbolic_solvers.csp_solver.csp_solver import CSP_Program
 from symbolic_solvers.z3_solver.sat_problem_solver import LSAT_Z3_Program
 import argparse
@@ -20,8 +20,8 @@ class LogicInferenceEngine:
 
         self.dataset = self.load_logic_programs()
         program_executor_map = {'FOLIO': FOL_Prover9_Program, 
-                                'ProntoQA': Pyke_Program, 
-                                'ProofWriter': Pyke_Program,
+                                'ProntoQA': CSP_Program, 
+                                'ProofWriter': CSP_Program,
                                 'LogicalDeduction': CSP_Program,
                                 'AR-LSAT': LSAT_Z3_Program}
         self.program_executor = program_executor_map[self.dataset_name]
